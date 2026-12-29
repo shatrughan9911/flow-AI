@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Sora Variable", "Sora", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F5F8F6;
+  --color-bg-dark: #101713;
+  --color-bg-dark-secondary: #18231D;
+  --color-text-main: #17221C;
+  --color-text-muted: #65736B;
+  --color-accent-primary: #159B68;
+  --color-accent-primary-hover: #118257;
+  --color-accent-secondary: #B9E8D1;
+  --color-border-subtle: #E7ECE9;
+}
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F8F6;
+  --bg-dark: #101713;
+  --bg-dark-secondary: #18231D;
+  --text-main: #17221C;
+  --text-muted: #65736B;
+  --accent-primary: #159B68;
+  --accent-secondary: #B9E8D1;
+  --border-subtle: #E7ECE9;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: "Sora Variable", "Sora", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background-color: #B9E8D1;
+  color: #17221C;
+}
+
+/* Subtle architectural grid background utilities */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 34, 28, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 34, 28, 0.032) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(185, 232, 209, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(185, 232, 209, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* 3D Isometric scene helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.iso-plane {
+  transform: rotateX(58deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
+}
+
+/* Focus ring consistency for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #159B68;
+  outline-offset: 2px;
+}
