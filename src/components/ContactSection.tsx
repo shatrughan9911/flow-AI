@@ -4,7 +4,9 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
+  Copy,
   Loader2,
   Mail,
   MessageCircle,
@@ -33,6 +35,9 @@ const SERVICE_OPTIONS = [
   "Multiple Services / End-to-End Transformation",
 ];
 
+const CONTACT_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() || "";
+const IS_STATIC_PAGES = process.env.NEXT_PUBLIC_GITHUB_PAGES === "true";
+
 export function ContactSection({
   preselectedService,
   prefilledDescription,
@@ -50,8 +55,9 @@ export function ContactSection({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [signalConfirmed, setSignalConfirmed] = useState(false);
+  const [copiedDetails, setCopiedDetails] = useState(false);
   const [submitResult, setSubmitResult] = useState<{
-    type: "success" | "pending" | "error";
+    type: "success" | "pending" | "static_unavailable" | "error";
     message: string;
     referenceId?: string;
   } | null>(null);
@@ -139,16 +145,43 @@ export function ContactSection({
     setSubmitting(true);
     setFieldErrors({});
 
+    // Static hosting (GitHub Pages) without an external endpoint cannot execute /api/contact
+    if (IS_STATIC_PAGES && !CONTACT_ENDPOINT) {
+      setSubmitting(false);
+      setSignalConfirmed(false);
+      setSubmitResult({
+        type: "static_unavailable",
+        message:
+          "Enquiry validated. Direct form submission is inactive on static GitHub Pages until a form endpoint is configured — send directly via your email app below or copy your details.",
+      });
+      return;
+    }
+
+    const targetUrl = CONTACT_ENDPOINT || "/api/contact";
+
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(targetUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify(form),
       });
 
       const data = await response.json().catch(() => null);
 
-      if (!response.ok || !data?.ok) {
+      if (response.status === 404 || response.status === 405) {
+        setSignalConfirmed(false);
+        setSubmitResult({
+          type: "static_unavailable",
+          message:
+            "Enquiry validated, but no backend server endpoint is active in this static hosting environment. Send directly via your email app below or configure NEXT_PUBLIC_CONTACT_ENDPOINT.",
+        });
+        return;
+      }
+
+      if (!response.ok || (data && data.ok === false)) {
         if (data?.fieldErrors) {
           setFieldErrors(data.fieldErrors);
         }
@@ -163,13 +196,15 @@ export function ContactSection({
       }
 
       const isPendingIntegration =
-        data.integrationStatus === "pending_external_integration";
+        data?.integrationStatus === "pending_external_integration";
 
       setSignalConfirmed(true);
       setSubmitResult({
         type: isPendingIntegration ? "pending" : "success",
-        message: data.message,
-        referenceId: data.id,
+        message:
+          data?.message ||
+          "Thank you. Your project enquiry has been received by FLOW AI.",
+        referenceId: data?.id,
       });
 
       setForm({
@@ -188,6 +223,35 @@ export function ContactSection({
       });
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const mailtoHref = useMemo(() => {
+    const subject = encodeURIComponent(
+      `FLOW AI Enquiry: ${form.serviceRequired || "Automation"} — ${form.companyName || "New Project"}`
+    );
+    const body = encodeURIComponent(
+      [
+        `Full Name: ${form.fullName}`,
+        `Business Email: ${form.businessEmail}`,
+        `Company: ${form.companyName}`,
+        `Service Required: ${form.serviceRequired}`,
+        "",
+        "Project Description:",
+        form.projectDescription,
+      ].join("\n")
+    );
+    return `mailto:hello@flowai-company.placeholder?subject=${subject}&body=${body}`;
+  }, [form]);
+
+  const handleCopyDetails = async () => {
+    const text = `Full Name: ${form.fullName}\nBusiness Email: ${form.businessEmail}\nCompany: ${form.companyName}\nService Required: ${form.serviceRequired}\n\nProject Description:\n${form.projectDescription}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedDetails(true);
+      window.setTimeout(() => setCopiedDetails(false), 2200);
+    } catch {
+      // Clipboard API unavailable
     }
   };
 
@@ -576,17 +640,25 @@ export function ContactSection({
                       className={`mt-5 flex items-start gap-3 rounded-2xl border p-4 text-[13.5px] leading-relaxed ${
                         submitResult.type === "error"
                           ? "border-red-200 bg-red-50 text-red-800"
-                          : submitResult.type === "pending"
+                          : submitResult.type === "pending" ||
+                            submitResult.type === "static_unavailable"
                           ? "border-amber-200 bg-amber-50/80 text-[#17221C]"
                           : "border-[#B9E8D1] bg-[#F5F8F6] text-[#17221C]"
                       }`}
                     >
-                      {submitResult.type === "error" ? (
-                        <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-red-600" />
+                      {submitResult.type === "error" ||
+                      submitResult.type === "static_unavailable" ? (
+                        <AlertCircle
+                          className={`mt-0.5 h-4.5 w-4.5 shrink-0 ${
+                            submitResult.type === "error"
+                              ? "text-red-600"
+                              : "text-amber-600"
+                          }`}
+                        />
                       ) : (
                         <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#159B68]" />
                       )}
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <p className="font-medium">{submitResult.message}</p>
                         {submitResult.type === "pending" && (
                           <p className="mt-1 text-[12px] text-[#65736B]">
@@ -596,16 +668,63 @@ export function ContactSection({
                             email/CRM dispatch.
                           </p>
                         )}
+                        {submitResult.type === "static_unavailable" && (
+                          <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                            <a
+                              href={mailtoHref}
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[#159B68] px-4 py-1.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#118257]"
+                            >
+                              <Mail className="h-3.5 w-3.5" />
+                              <span>Open Email Draft</span>
+                            </a>
+                            <button
+                              type="button"
+                              onClick={handleCopyDetails}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#D4E6DC] bg-white px-4 py-1.5 text-[12.5px] font-semibold text-[#17221C] transition-colors hover:border-[#159B68]"
+                            >
+                              {copiedDetails ? (
+                                <>
+                                  <Check className="h-3.5 w-3.5 text-[#159B68]" />
+                                  <span>Copied</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3.5 w-3.5 text-[#159B68]" />
+                                  <span>Copy Details</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
                   )}
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                     <p className="text-[12px] text-[#65736B]">
-                      Server-validated via{" "}
-                      <span className="font-medium text-[#17221C]">
-                        /api/contact
-                      </span>
+                      {CONTACT_ENDPOINT ? (
+                        <>
+                          Connected via{" "}
+                          <span className="font-medium text-[#17221C]">
+                            External Form Endpoint
+                          </span>
+                        </>
+                      ) : IS_STATIC_PAGES ? (
+                        <>
+                          Static export mode — set{" "}
+                          <span className="font-medium text-[#17221C]">
+                            NEXT_PUBLIC_CONTACT_ENDPOINT
+                          </span>{" "}
+                          for direct cloud delivery
+                        </>
+                      ) : (
+                        <>
+                          Server-validated via{" "}
+                          <span className="font-medium text-[#17221C]">
+                            /api/contact
+                          </span>
+                        </>
+                      )}
                     </p>
                     <button
                       type="submit"
