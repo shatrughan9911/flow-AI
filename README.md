@@ -1,100 +1,60 @@
 <div align="center">
 
-# FLOW AI
+# ⚡ FLOW AI
 
 ### Make your business work smarter. Not harder.
 
 **Business Automation & Digital Solutions**
 
-![Next.js](https://img.shields.io/badge/Next.js-15-101713?logo=nextdotjs)
-![React](https://img.shields.io/badge/React-19-159B68?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.7-101713?logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-159B68?logo=tailwindcss&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-0AE448?style=for-the-badge&logo=greensock&logoColor=black)
+![Zod](https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
 
 </div>
 
 ---
 
-FLOW AI helps organisations simplify operations, automate repetitive work and build intelligent digital systems. This repository holds its website.
+## 🚀 About
+
+FLOW AI helps organisations simplify operations, automate repetitive work and build intelligent digital systems.
 
 ```mermaid
 flowchart LR
     A[📥 Manual task] --> B[⚙️ FLOW AI] --> C[✅ Automated result]
 ```
 
-## ✨ Highlights
+## ✨ Features
 
-| | Feature |
+- 🧊 **3D hero** with an isometric automation hub
+- 🔌 **Animated circuit paths** with moving data particles
+- 🗂️ **Interactive panels** for five core capabilities
+- 🧭 **Glass navbar** that adapts to light and dark sections
+- 📱 **Responsive** on desktop, tablet and mobile
+- ♿ **Reduced motion** support for the 3D scene
+- 📨 **Validated contact form**
+
+## 🧩 Sections
+
+Hero · Benefits · About · Services · Industries · Process · Why Choose Us · Tech Stack · Projects · FAQ · Contact
+
+## 🎨 Design
+
+| Use | Value |
 |---|---|
-| 🧊 | **3D hero** with an isometric automation hub and Three.js scene |
-| 🔌 | **Animated circuit paths** with moving data particles |
-| 🗂️ | **Five interactive panels** showing core capabilities |
-| 🧭 | **Adaptive glass navbar** that switches between light and dark |
-| 📱 | **Responsive** layouts for desktop, tablet and mobile |
-| ♿ | **Reduced motion** support for the 3D scene |
-| 📨 | **Contact form** with Zod validation |
+| Emerald | `#159B68` |
+| Mint | `#B9E8D1` |
+| Graphite | `#101713` |
+| Headings | Sora |
+| Body | Inter |
 
-## 🛠️ Tech stack
 
-| Area | Tools |
-|---|---|
-| Framework | Next.js (App Router), React, TypeScript |
-| Styling | Tailwind CSS v4 |
-| Motion | Framer Motion, GSAP |
-| 3D | Three.js |
-| Icons and validation | Lucide React, Zod |
-
-## 🚀 Getting started
-
-You need Node.js 18.18 or newer.
-
-```bash
-git clone https://github.com/shatrughan9911/flow-AI.git
-cd flow-AI
-npm install
-npm run dev
-```
-
-Open the address shown in your terminal.
-
-For a production build:
-
-```bash
-npm run build
-npm start
-```
-
-## 🎨 Design system
-
-| Role | Color |
-|---|---|
-| Primary emerald | `#159B68` |
-| Hover emerald | `#118257` |
-| Soft mint | `#B9E8D1` |
-| Dark graphite | `#101713` |
-| Text | `#17221C` |
-
-Headings use **Sora**, and body text uses **Inter**.
 
 ## 📨 Contact form
 
-Submissions go to `/api/contact`. Without an external webhook, they are saved locally in `data/enquiries.json`.
-
-> Keep that file out of Git, as it contains visitors' details. Serverless hosting will not keep it, so connect a webhook or database before going live.
-
-## 🗺️ Roadmap
-
-- [x] Design system
-- [x] Adaptive navbar and 3D hero
-- [ ] Smooth scrolling
-- [ ] Interactive service workflows
-- [ ] Animated industry and process diagrams
-- [ ] Dark footer and abstract section backgrounds
-
----
-
-<div align="center">
-
-**FLOW AI**: less manual work, more momentum.
-
-</div>
+Without a webhook, submissions are saved to `data/enquiries.json`. Keep this file out of Git, and connect a webhook or database before using serverless hosting.
