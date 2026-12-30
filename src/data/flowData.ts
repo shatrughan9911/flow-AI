@@ -3,6 +3,10 @@ export interface ServiceItem {
   number: string;
   title: string;
   shortTitle: string;
+  tabLabel: string;
+  shortTagline: string;
+  keywords: [string, string, string];
+  flowNodes: [string, string, string];
   summary: string;
   description: string;
   iconName:
@@ -100,6 +104,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     number: "01",
     title: "OFFICE & BUSINESS PROCESS AUTOMATION",
     shortTitle: "Office & Business Process Automation",
+    tabLabel: "Office Automation",
+    shortTagline: "Automate spreadsheets, document creation, and scheduled reports.",
+    keywords: ["Sheet Sync", "Auto Reports", "Document Gen"],
+    flowNodes: ["Raw Sheets", "Clean & Merge", "Auto Report"],
     summary:
       "Streamline recurring administrative tasks, spreadsheet pipelines, and scheduled reporting into dependable automated routines.",
     description:
@@ -121,6 +129,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     number: "02",
     title: "AI & INTELLIGENT AUTOMATION",
     shortTitle: "AI & Intelligent Automation",
+    tabLabel: "AI Workflows",
+    shortTagline: "Deploy AI assistants, inbox triage, and document extraction.",
+    keywords: ["AI Assistants", "Smart Triage", "Doc Extraction"],
+    flowNodes: ["Inbound Mail", "AI Extract", "Verified Route"],
     summary:
       "Deploy practical AI assistants, document extraction pipelines, and intelligent triage built for real operational reliability.",
     description:
@@ -142,6 +154,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     number: "03",
     title: "WEB & CUSTOM SOFTWARE DEVELOPMENT",
     shortTitle: "Web & Custom Software Development",
+    tabLabel: "Custom Software",
+    shortTagline: "Build custom web apps, portals, and internal dashboards.",
+    keywords: ["Web Apps", "Admin Portals", "Custom APIs"],
+    flowNodes: ["Client Portal", "Business Logic", "Database Sync"],
     summary:
       "Modern corporate websites, tailored internal portals, and database-driven web applications engineered around your exact workflow.",
     description:
@@ -163,6 +179,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     number: "04",
     title: "CRM & BUSINESS MANAGEMENT",
     shortTitle: "CRM & Business Management",
+    tabLabel: "CRM Systems",
+    shortTagline: "Centralise leads, follow-ups, tasks, and sales visibility.",
+    keywords: ["Lead Tracking", "Follow-ups", "Sales Dashboards"],
+    flowNodes: ["Lead Capture", "Auto Follow-up", "Pipeline View"],
     summary:
       "Centralise customer records, lead pipelines, automated follow-ups, and executive visibility in one structured workspace.",
     description:
@@ -184,6 +204,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     number: "05",
     title: "HR, PAYROLL & FINANCE AUTOMATION",
     shortTitle: "HR, Payroll & Finance Automation",
+    tabLabel: "HR & Finance",
+    shortTagline: "Automate attendance, leave approvals, payroll, and billing.",
+    keywords: ["Leave & Time", "Payroll Prep", "Invoice Alerts"],
+    flowNodes: ["Attendance Log", "Payroll Rules", "Invoice Alert"],
     summary:
       "Automate employee records, leave tracking, payroll data preparation, invoice creation, and structured payment reminders.",
     description:
@@ -205,6 +229,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     number: "06",
     title: "INTEGRATION & COMMUNICATION AUTOMATION",
     shortTitle: "Integration & Communication Automation",
+    tabLabel: "Integrations",
+    shortTagline: "Connect WhatsApp, email, Workspace, Microsoft 365, and APIs.",
+    keywords: ["WhatsApp API", "Email Flows", "M365 & Google"],
+    flowNodes: ["App Event", "API Bridge", "Instant Notify"],
     summary:
       "Connect WhatsApp Business, email, Google Workspace, Microsoft 365, and third-party APIs into unified event-driven flows.",
     description:

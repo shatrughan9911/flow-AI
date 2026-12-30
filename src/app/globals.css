@@ -13,6 +13,7 @@
   --color-accent-primary: #159B68;
   --color-accent-primary-hover: #118257;
   --color-accent-secondary: #B9E8D1;
+  --color-accent-gold: #F4B400;
   --color-border-subtle: #E7ECE9;
 }
 
@@ -25,6 +26,7 @@
   --text-muted: #65736B;
   --accent-primary: #159B68;
   --accent-secondary: #B9E8D1;
+  --accent-gold: #F4B400;
   --border-subtle: #E7ECE9;
 }
 
@@ -80,6 +82,71 @@ h1, h2, h3, h4, .font-heading {
 .iso-plane {
   transform: rotateX(58deg) rotateZ(-45deg);
   transform-style: preserve-3d;
+}
+
+/* Signature emerald gradient buttons */
+.btn-emerald-gradient {
+  background-image: linear-gradient(135deg, #19B277 0%, #159B68 55%, #0D7A51 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 12px 26px -10px rgba(21, 155, 104, 0.56);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+}
+
+.btn-emerald-gradient:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 16px 32px -10px rgba(21, 155, 104, 0.68);
+}
+
+.btn-emerald-gradient:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Slow ambient wave loops for SVG backgrounds (SVG + CSS only, GPU translate3d) */
+@keyframes flow-wave-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes flow-wave-drift-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-wave-slow {
+  animation: flow-wave-drift 15s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-reverse {
+  animation: flow-wave-drift-reverse 19s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-contour {
+  animation: flow-wave-drift 12s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-slow,
+  .animate-wave-reverse,
+  .animate-wave-contour {
+    animation: none !important;
+  }
 }
 
 /* Focus ring consistency for accessibility */

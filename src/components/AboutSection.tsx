@@ -1,227 +1,214 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  BarChart3,
-  CheckCircle2,
-  Cloud,
-  FileText,
-  Users,
-  Workflow,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { ABOUT_PRINCIPLES } from "@/data/flowData";
 import { Reveal } from "./MotionPrimitives";
-
-const HOLOGRAM_NODES = [
-  { id: "cloud", label: "Cloud Sync", icon: Cloud, x: "18%", y: "22%" },
-  { id: "analytics", label: "Live Insights", icon: BarChart3, x: "72%", y: "18%" },
-  { id: "docs", label: "Smart Docs", icon: FileText, x: "26%", y: "64%" },
-  { id: "team", label: "Team Portals", icon: Users, x: "76%", y: "62%" },
-];
+import { SectionWatermark } from "./SectionWatermark";
 
 export function AboutSection() {
   const prefersReduced = useReducedMotion();
-  const [activeHolo, setActiveHolo] = useState("cloud");
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.08 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="about"
+      data-nav-theme="dark"
       aria-labelledby="about-heading"
-      className="relative overflow-hidden bg-[#FFFFFF] py-20 sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#101713] py-24 text-white sm:py-32"
     >
-      {/* Subtle bottom-left soft mint wash */}
+      {/* Subtle top-down & bottom-up transition lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full opacity-45 blur-3xl"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#18231D]/70 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-36 right-[-10%] h-[420px] w-[420px] rounded-full opacity-35 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(185,232,209,0.55) 0%, rgba(255,255,255,0) 70%)",
+            "radial-gradient(circle, rgba(21,155,104,0.28) 0%, rgba(16,23,19,0) 70%)",
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Atmospheric 3D Business Technology Hologram Scene */}
+      {/* Outlined Background Watermark */}
+      <SectionWatermark word="AUTOMATE" variant="dark" align="top" direction="left" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left: Abstract Art — Flowing Emerald Line Waves on Dark Graphite */}
           <Reveal className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#24392E] bg-gradient-to-br from-[#17221C] via-[#13261D] to-[#0D1913] p-6 text-white shadow-[0_28px_60px_-24px_rgba(23,34,28,0.45)] sm:p-8">
-              {/* Soft emerald lighting */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#159B68]/25 blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-20"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(rgba(185,232,209,0.5) 1px, transparent 1px)",
-                  backgroundSize: "24px 24px",
-                }}
-              />
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#18231D]/90 p-6 shadow-[0_28px_64px_-28px_rgba(0,0,0,0.65)] sm:p-8">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <span className="text-[11px] font-semibold tracking-[0.14em] text-[#B9E8D1] uppercase">
+                  Operational Clarity
+                </span>
+                <span className="rounded-full border border-[#159B68]/40 bg-[#159B68]/15 px-3 py-0.5 text-[10.5px] font-semibold text-[#B9E8D1]">
+                  FLOW AI Core
+                </span>
+              </div>
 
-              {/* Interactive Holographic Connected Network Stage */}
-              <div className="relative h-[260px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0F1B15]/80 p-4 backdrop-blur-sm">
-                <div className="flex items-center justify-between text-[11px] text-[#B9E8D1]">
-                  <span className="font-semibold tracking-[0.12em] uppercase">
-                    Connected Enterprise Mesh
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#159B68]/20 px-2.5 py-0.5 text-[10.5px] font-medium text-[#B9E8D1]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#159B68]" />
-                    Orchestrated
-                  </span>
-                </div>
+              {/* Flowing Emerald Wave SVG + CSS Art (one calm moving pulse) */}
+              <div className="relative my-6 h-[240px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#101713]">
+                <div
+                  aria-hidden="true"
+                  className="bg-architectural-grid-dark absolute inset-0 opacity-70"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-55 blur-2xl"
+                  style={{
+                    background:
+                      "radial-gradient(circle, rgba(21,155,104,0.42) 0%, rgba(16,23,19,0) 70%)",
+                  }}
+                />
 
-                {/* SVG Connecting Mesh Lines */}
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 360 200"
+                  viewBox="0 0 420 240"
                   fill="none"
-                  className="pointer-events-none absolute inset-0 h-full w-full"
+                  className="relative h-full w-full"
+                  preserveAspectRatio="xMidYMid slice"
                 >
+                  <defs>
+                    <linearGradient id="aboutWaveGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#159B68" stopOpacity="0.15" />
+                      <stop offset="50%" stopColor="#159B68" stopOpacity="0.95" />
+                      <stop offset="100%" stopColor="#B9E8D1" stopOpacity="0.25" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Layered harmonic emerald wave ribbons */}
                   <path
-                    d="M80 56 L180 105 L265 48 M102 142 L180 105 L278 138"
-                    stroke="#159B68"
-                    strokeOpacity="0.45"
-                    strokeWidth="1.5"
-                    strokeDasharray="4 4"
+                    d="M-20 155 C65 85, 145 195, 225 125 C305 55, 365 135, 440 82"
+                    stroke="#24382D"
+                    strokeWidth="1.2"
                   />
-                  {!prefersReduced && (
-                    <motion.path
-                      d="M80 56 L180 105 L278 138"
-                      stroke="#B9E8D1"
-                      strokeWidth="1.8"
-                      strokeDasharray="10 110"
-                      strokeLinecap="round"
-                      initial={{ strokeDashoffset: 140 }}
-                      animate={{ strokeDashoffset: 0 }}
-                      transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
-                    />
+                  <path
+                    d="M-20 175 C75 105, 155 210, 235 140 C315 70, 375 150, 440 100"
+                    stroke="#24382D"
+                    strokeWidth="1.2"
+                  />
+                  <path
+                    d="M-20 112 C60 55, 140 165, 215 95 C295 25, 360 115, 440 62"
+                    stroke="#1D3327"
+                    strokeWidth="1.2"
+                  />
+
+                  {/* Primary luminous emerald wave */}
+                  <path
+                    id="aboutPrimaryWave"
+                    d="M-20 135 C70 68, 148 180, 222 112 C298 44, 365 128, 440 72"
+                    stroke="url(#aboutWaveGrad)"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+
+                  {/* Subtle static node anchors along the wave */}
+                  <circle cx="96" cy="116" r="4" fill="#101713" stroke="#159B68" strokeWidth="1.8" />
+                  <circle cx="222" cy="112" r="5" fill="#159B68" />
+                  <circle cx="338" cy="92" r="4" fill="#101713" stroke="#B9E8D1" strokeWidth="1.8" />
+
+                  {/* Single smooth energy pulse traveling along the wave when visible */}
+                  {inView && !prefersReduced && (
+                    <motion.circle r="4.5" fill="#B9E8D1">
+                      <animateMotion
+                        dur="4.2s"
+                        repeatCount="indefinite"
+                        path="M-20 135 C70 68, 148 180, 222 112 C298 44, 365 128, 440 72"
+                      />
+                    </motion.circle>
                   )}
                 </svg>
 
-                {/* Central Hub Orb */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#B9E8D1]/50 bg-[#159B68]/25 shadow-[0_0_28px_rgba(21,155,104,0.45)] backdrop-blur-md">
-                    <Workflow className="h-6 w-6 text-[#B9E8D1]" />
-                  </div>
+                {/* Crisp minimalist corner markers */}
+                <div className="pointer-events-none absolute right-4 bottom-3.5 left-4 flex items-center justify-between text-[11px] font-medium text-[#B9E8D1]/75">
+                  <span>Manual Inputs</span>
+                  <span className="h-px flex-1 mx-3 bg-white/10" />
+                  <span className="text-[#B9E8D1]">Flow Execution</span>
                 </div>
-
-                {/* Floating Hologram Nodes */}
-                {HOLOGRAM_NODES.map((node, i) => {
-                  const Icon = node.icon;
-                  const isActive = activeHolo === node.id;
-                  return (
-                    <motion.button
-                      key={node.id}
-                      type="button"
-                      onClick={() => setActiveHolo(node.id)}
-                      onMouseEnter={() => setActiveHolo(node.id)}
-                      animate={
-                        prefersReduced
-                          ? {}
-                          : { y: i % 2 === 0 ? [-3, 3, -3] : [3, -3, 3] }
-                      }
-                      transition={{
-                        duration: 4.5 + i * 0.4,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                      style={{ left: node.x, top: node.y }}
-                      className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border px-3 py-2 text-left transition-all ${
-                        isActive
-                          ? "border-[#B9E8D1] bg-[#159B68]/35 shadow-[0_0_20px_rgba(21,155,104,0.45)]"
-                          : "border-white/15 bg-white/10 hover:border-[#B9E8D1]/60"
-                      } backdrop-blur-md`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <Icon className="h-3.5 w-3.5 text-[#B9E8D1]" />
-                        <span className="text-[11.5px] font-semibold whitespace-nowrap text-white">
-                          {node.label}
-                        </span>
-                      </div>
-                    </motion.button>
-                  );
-                })}
               </div>
 
-              <div className="relative mt-5 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
-                <div>
-                  <p className="text-[11px] font-semibold tracking-wider text-[#B9E8D1] uppercase">
-                    Making Business Simpler
-                  </p>
-                  <p className="mt-0.5 text-[13px] text-white/80">
-                    Purpose-built architecture around your daily operations
-                  </p>
-                </div>
-                <span className="rounded-full border border-[#B9E8D1]/35 bg-[#159B68]/20 px-3 py-1 text-[11px] font-semibold text-[#B9E8D1]">
-                  FLOW AI
-                </span>
+              <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[12.5px] text-[#B9E8D1]/80">
+                <span>Build Less. Scale Smarter.</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-[#159B68]" />
               </div>
             </div>
           </Reveal>
 
-          {/* Right: Editorial Narrative Split */}
+          {/* Right: Editorial Narrative & 3 Concise Principles */}
           <div className="lg:col-span-7">
             <Reveal>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#B9E8D1] bg-[#B9E8D1]/25 px-3.5 py-1">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#159B68]/40 bg-[#159B68]/15 px-3.5 py-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#159B68]" />
-                <span className="text-[11px] font-semibold tracking-[0.14em] text-[#17221C] uppercase">
+                <span className="text-[11px] font-semibold tracking-[0.14em] text-[#B9E8D1] uppercase">
                   About FLOW AI
                 </span>
               </div>
 
               <h2
                 id="about-heading"
-                className="font-heading mt-4 text-[2rem] leading-[1.13] font-bold tracking-[-0.03em] text-[#17221C] sm:text-[2.65rem]"
+                className="font-heading mt-5 text-[2.1rem] leading-[1.1] font-bold tracking-[-0.03em] text-white sm:text-[2.85rem]"
               >
-                Technology That Moves Business{" "}
-                <span className="text-[#159B68]">Forward.</span>
+                Technology Should Make Business{" "}
+                <span className="text-[#159B68]">Simpler.</span>
               </h2>
 
-              <div className="mt-5 grid gap-6 sm:grid-cols-12">
-                <div className="sm:col-span-6">
-                  <h3 className="font-heading text-[16px] font-bold text-[#17221C]">
-                    Making Business Simpler Through Technology.
-                  </h3>
-                  <p className="mt-2.5 text-[15px] leading-[1.7] text-[#65736B]">
-                    FLOW AI helps organisations simplify operations, automate
-                    repetitive processes, and build intelligent digital systems
-                    for sustainable growth—replacing manual bottlenecks with
-                    calm, reliable execution.
-                  </p>
-                </div>
-                <div className="sm:col-span-6">
-                  <div className="space-y-3 border-l-2 border-[#B9E8D1] pl-5">
-                    {ABOUT_PRINCIPLES.map((principle) => (
-                      <div key={principle.number}>
-                        <p className="flex items-center gap-2 font-heading text-[14.5px] font-semibold text-[#17221C]">
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#159B68]" />
-                          <span>{principle.title}</span>
-                        </p>
-                        <p className="mt-0.5 pl-6 text-[13px] leading-relaxed text-[#65736B]">
-                          {principle.description}
-                        </p>
-                      </div>
-                    ))}
+              <p className="mt-5 max-w-2xl text-[16px] leading-[1.7] text-[#E7ECE9]/75">
+                FLOW AI replaces fragmented spreadsheets and manual follow-ups
+                with calm, dependable automation and custom digital systems.
+              </p>
+
+              {/* 3 Concise Principles with hairline dividers */}
+              <div className="mt-9 grid gap-4 sm:grid-cols-3">
+                {ABOUT_PRINCIPLES.map((principle) => (
+                  <div
+                    key={principle.number}
+                    className="rounded-2xl border border-white/10 bg-[#18231D]/75 p-5 transition-colors duration-200 hover:border-[#159B68]/50"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-heading text-[11px] font-semibold tracking-wider text-[#159B68]">
+                        {principle.number}
+                      </span>
+                      <CheckCircle2 className="h-4 w-4 text-[#159B68]" />
+                    </div>
+                    <h3 className="font-heading mt-3 text-[15px] font-bold text-white">
+                      {principle.title}
+                    </h3>
+                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#E7ECE9]/65">
+                      {principle.description}
+                    </p>
                   </div>
-                </div>
+                ))}
               </div>
 
-              <div className="mt-8 flex items-center gap-6">
+              <div className="mt-9 flex flex-wrap items-center gap-6">
                 <a
                   href="#process"
-                  className="group inline-flex items-center gap-2 font-heading text-[14.5px] font-semibold text-[#17221C] transition-colors hover:text-[#159B68]"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-[#159B68] px-6 py-3 font-heading text-[14px] font-semibold text-white transition-colors hover:bg-[#118257]"
                 >
                   <span>Learn More</span>
-                  <ArrowRight className="h-4 w-4 text-[#159B68] transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
                 <a
                   href="#services"
-                  className="text-[14px] font-medium text-[#65736B] underline decoration-[#B9E8D1] underline-offset-4 transition-colors hover:text-[#17221C]"
+                  className="text-[14px] font-medium text-[#B9E8D1] underline decoration-[#159B68]/60 underline-offset-4 transition-colors hover:text-white"
                 >
-                  View our 6 solution pillars
+                  Explore 6 core solutions
                 </a>
               </div>
             </Reveal>

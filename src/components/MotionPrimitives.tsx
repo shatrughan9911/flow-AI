@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 interface RevealProps {
@@ -14,7 +14,7 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
-  y = 20,
+  y = 14,
 }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
@@ -26,9 +26,9 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
+      viewport={{ once: true, amount: 0.14 }}
       transition={{
-        duration: 0.58,
+        duration: 0.5,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -52,10 +52,19 @@ export function MagneticWrapper({
 }: MagneticWrapperProps) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
+  const [finePointer, setFinePointer] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setFinePointer(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReduced || !ref.current) return;
+    if (prefersReduced || !finePointer || !ref.current) return;
     const { clientX, clientY } = e;
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
@@ -70,8 +79,13 @@ export function MagneticWrapper({
     setPosition({ x: 0, y: 0 });
   };
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
+  if (prefersReduced || !finePointer) {
+    // Touch devices receive crisp tap feedback instead of magnetic hover
+    return (
+      <div className={`${className} transition-transform active:scale-[0.98]`}>
+        {children}
+      </div>
+    );
   }
 
   return (
@@ -100,14 +114,23 @@ export function CursorGlowSection({
   id,
 }: CursorGlowSectionProps) {
   const prefersReduced = useReducedMotion();
+  const [finePointer, setFinePointer] = useState(false);
   const [coords, setCoords] = useState<{ x: number; y: number; active: boolean }>({
     x: 0,
     y: 0,
     active: false,
   });
 
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setFinePointer(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (prefersReduced) return;
+    if (prefersReduced || !finePointer) return;
     const rect = e.currentTarget.getBoundingClientRect();
     setCoords({
       x: e.clientX - rect.left,
@@ -127,7 +150,7 @@ export function CursorGlowSection({
       onMouseLeave={handleMouseLeave}
       className={`relative overflow-hidden ${className}`}
     >
-      {!prefersReduced && (
+      {!prefersReduced && finePointer && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 hidden transition-opacity duration-500 lg:block"

@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { FlowLogo } from "./FlowLogo";
-import { MagneticWrapper } from "./MotionPrimitives";
 import { INDUSTRIES_DATA, NAV_LINKS, SERVICES_DATA } from "@/data/flowData";
 
 export function Navbar() {
@@ -13,8 +12,17 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [logoTriggerKey, setLogoTriggerKey] = useState(0);
+  const lastLogoSignalRef = useRef(0);
   const navRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
+
+  const triggerLogoSignal = () => {
+    const now = Date.now();
+    if (now - lastLogoSignalRef.current < 840) return;
+    lastLogoSignalRef.current = now;
+    setLogoTriggerKey((k) => k + 1);
+  };
 
   useEffect(() => {
     const updateScrollState = () => {
@@ -111,10 +119,17 @@ export function Navbar() {
         <a
           href="#home"
           onClick={handleLinkClick}
+          onMouseEnter={triggerLogoSignal}
+          onFocus={triggerLogoSignal}
+          onTouchStart={triggerLogoSignal}
           className="rounded-full py-0.5 pr-2 pl-0.5 focus-visible:outline-none"
           aria-label="FLOW AI Home"
         >
-          <FlowLogo size="sm" variant={isOverDark ? "dark" : "light"} />
+          <FlowLogo
+            size="sm"
+            variant={isOverDark ? "dark" : "light"}
+            triggerKey={logoTriggerKey}
+          />
         </a>
 
         {/* Center: Desktop Navigation with adaptive light/dark styling */}
@@ -184,7 +199,7 @@ export function Navbar() {
                           : { opacity: 0, y: 6, scale: 0.98 }
                       }
                       transition={{ duration: 0.16, ease: "easeOut" }}
-                      className={`absolute top-full left-0 z-[60] mt-2.5 w-80 rounded-2xl border p-2 shadow-[0_28px_56px_-14px_rgba(23,34,28,0.22)] ${
+                      className={`absolute top-full right-0 z-[60] mt-2.5 w-80 rounded-2xl border p-2 shadow-[0_28px_56px_-14px_rgba(23,34,28,0.22)] ${
                         isOverDark
                           ? "border-white/15 bg-[#18231D] text-white"
                           : "border-[#E7ECE9] bg-white text-[#17221C]"
@@ -237,21 +252,17 @@ export function Navbar() {
           })}
         </div>
 
-        {/* Right: Adaptive Get Started CTA & Mobile Hamburger */}
+        {/* Right: Clean Emerald Gradient Get Started CTA & Mobile Hamburger */}
         <div className="flex items-center gap-2.5">
-          <MagneticWrapper className="hidden sm:inline-block">
-            <a
-              href="#contact"
-              className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all duration-200 ${
-                isOverDark
-                  ? "bg-[#159B68] shadow-[0_8px_22px_-6px_rgba(21,155,104,0.65)] hover:bg-[#19B177]"
-                  : "bg-gradient-to-r from-[#17221C] via-[#1C2F25] to-[#134D36] shadow-[0_8px_20px_-8px_rgba(21,155,104,0.45)] ring-1 ring-[#159B68]/30 hover:from-[#159B68] hover:to-[#118257]"
-              }`}
-            >
-              <span>Get Started</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </a>
-          </MagneticWrapper>
+          <a
+            href="#contact"
+            className={`btn-emerald-gradient group relative hidden items-center gap-2 rounded-full px-5.5 py-2.5 text-[13.5px] font-semibold text-white sm:inline-flex ${
+              isOverDark ? "ring-1 ring-white/20" : "ring-1 ring-[#159B68]/20"
+            }`}
+          >
+            <span>Get Started</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+          </a>
 
           <button
             type="button"
@@ -361,7 +372,7 @@ export function Navbar() {
               <a
                 href="#contact"
                 onClick={handleLinkClick}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#159B68] px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#118257]"
+                className="btn-emerald-gradient flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-[15px] font-semibold text-white"
               >
                 <span>Get Started</span>
                 <ArrowRight className="h-4 w-4" />
